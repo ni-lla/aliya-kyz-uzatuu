@@ -5,20 +5,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Алия — Кыз Узатуу</title>
-    <!-- Google Fonts -->
+
+    <!-- Шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&family=Great+Vibes&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap"
         rel="stylesheet">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <style>
         :root {
-            --dior-cream: #faf7f2;
+            --dior-cream: #faf6f0;
+            --dior-card: #ffffff;
             --dior-blush: #f4e8e1;
             --dior-rose: #e8d3cf;
             --dior-gold: #c5a059;
-            --text-main: #4a4441;
+            --text-main: #3a3533;
             --text-muted: #7a736e;
         }
 
@@ -28,281 +33,463 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--dior-cream);
             color: var(--text-main);
             font-family: 'Montserrat', sans-serif;
             overflow-x: hidden;
-            position: relative;
+            line-height: 1.6;
         }
 
-        /* Dior-style background patterns & floating elements */
-        .bg-overlay {
+        /* Фоновый узор Dior Toile de Jouy */
+        .bg-pattern {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             background-image:
-                radial-gradient(circle at 10% 20%, rgba(232, 211, 207, 0.25) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(244, 232, 225, 0.4) 0%, transparent 40%);
+                radial-gradient(circle at 5% 5%, rgba(197, 160, 89, 0.08) 0%, transparent 30%),
+                radial-gradient(circle at 95% 95%, rgba(232, 211, 207, 0.2) 0%, transparent 40%);
             pointer-events: none;
             z-index: 1;
         }
 
-        /* Floating butterflies animation */
+        /* Анимация бабочек */
         .butterfly {
             position: fixed;
             font-size: 24px;
-            opacity: 0.6;
-            animation: floatButterfly 12s infinite ease-in-out;
+            opacity: 0.5;
+            animation: float 10s infinite ease-in-out;
             z-index: 2;
             pointer-events: none;
         }
 
         .b1 {
-            top: 15%;
-            left: 8%;
+            top: 10%;
+            left: 5%;
             animation-delay: 0s;
         }
 
         .b2 {
-            top: 65%;
-            right: 10%;
+            top: 60%;
+            right: 5%;
             animation-delay: 3s;
         }
 
         .b3 {
-            top: 40%;
-            left: 85%;
+            top: 80%;
+            left: 8%;
             animation-delay: 6s;
         }
 
-        @keyframes floatButterfly {
+        @keyframes float {
 
             0%,
             100% {
-                transform: translateY(0) rotate(0deg) scale(1);
+                transform: translateY(0) rotate(0deg);
             }
 
             50% {
-                transform: translateY(-30px) rotate(15deg) scale(1.1);
+                transform: translateY(-25px) rotate(12deg);
             }
         }
 
-        /* Container setup */
-        .main-wrapper {
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 0 20px;
             position: relative;
             z-index: 5;
-            max-width: 650px;
-            margin: 40px auto;
-            padding: 20px;
         }
 
-        .card {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(197, 160, 89, 0.3);
-            border-radius: 16px;
-            padding: 50px 30px;
+        /* Общие стили карточек и рамок */
+        .section-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--dior-gold);
+            border-radius: 12px;
+            padding: 40px 25px;
+            margin: 35px 0;
             text-align: center;
-            box-shadow: 0 15px 35px rgba(74, 68, 65, 0.05);
             position: relative;
-            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
         }
 
-        /* Dior Toile de Jouy border decoration simulation */
-        .card::before {
+        .section-card::before {
             content: '';
             position: absolute;
-            top: 12px;
-            left: 12px;
-            right: 12px;
-            bottom: 12px;
-            border: 1px solid var(--dior-gold);
-            opacity: 0.5;
+            top: 6px;
+            left: 6px;
+            right: 6px;
+            bottom: 6px;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 8px;
             pointer-events: none;
         }
 
-        .floral-header,
-        .floral-footer {
-            font-size: 32px;
+        /* Типографика */
+        .ornament {
+            font-size: 28px;
             color: var(--dior-gold);
             margin-bottom: 10px;
-            animation: pulseFlower 4s ease-in-out infinite;
         }
 
-        @keyframes pulseFlower {
-
-            0%,
-            100% {
-                transform: scale(1);
-                opacity: 0.8;
-            }
-
-            50% {
-                transform: scale(1.08);
-                opacity: 1;
-            }
-        }
-
-        .sub-title {
-            font-family: 'Montserrat', sans-serif;
+        .subtitle {
             font-size: 11px;
-            letter-spacing: 4px;
+            letter-spacing: 3px;
             text-transform: uppercase;
             color: var(--text-muted);
-            margin-bottom: 25px;
+            margin-bottom: 10px;
         }
 
-        .main-heading {
+        .main-title {
             font-family: 'Great Vibes', cursive;
-            font-size: 56px;
+            font-size: 58px;
             color: var(--dior-gold);
-            margin-bottom: 15px;
             font-weight: normal;
+            margin-bottom: 15px;
         }
 
-        .parents-text {
+        .section-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: var(--dior-gold);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p.text {
             font-family: 'Cormorant Garamond', serif;
             font-size: 20px;
-            line-height: 1.6;
             color: var(--text-main);
-            margin-bottom: 30px;
-            font-style: italic;
+            line-height: 1.6;
         }
 
         .divider {
-            width: 60px;
+            width: 50px;
             height: 1px;
             background: var(--dior-gold);
-            margin: 25px auto;
-            opacity: 0.6;
+            margin: 20px auto;
+            opacity: 0.5;
         }
 
-        .event-details {
-            margin: 35px 0;
+        /* Таймер */
+        .timer-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .timer-item {
             background: var(--dior-blush);
-            padding: 25px;
-            border-radius: 12px;
-            border: 1px solid rgba(232, 211, 207, 0.5);
+            border: 1px solid var(--dior-rose);
+            padding: 12px 15px;
+            border-radius: 8px;
+            min-width: 70px;
         }
 
-        .date-time {
+        .timer-num {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 24px;
-            color: var(--text-main);
-            margin-bottom: 8px;
+            font-size: 26px;
             font-weight: 600;
+            color: var(--text-main);
         }
 
-        .location {
-            font-size: 14px;
+        .timer-label {
+            font-size: 10px;
+            text-transform: uppercase;
             letter-spacing: 1px;
             color: var(--text-muted);
         }
 
-        .location span {
-            display: block;
-            font-weight: 500;
-            color: var(--text-main);
-            margin-top: 5px;
-            font-size: 16px;
+        /* Таймлайн программы */
+        .timeline {
+            margin-top: 20px;
+            text-align: left;
         }
 
-        .wishes-text {
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .timeline-time {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 18px;
-            line-height: 1.7;
-            color: var(--text-main);
-            margin-top: 30px;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--dior-gold);
+            width: 80px;
+            flex-shrink: 0;
         }
 
-        .button-rsvp {
-            display: inline-block;
-            margin-top: 35px;
-            padding: 14px 36px;
-            background-color: var(--dior-gold);
-            color: #ffffff;
-            text-decoration: none;
+        .timeline-desc {
+            font-size: 15px;
+            color: var(--text-main);
+            border-left: 2px solid var(--dior-rose);
+            padding-left: 15px;
+        }
+
+        /* Дресс-код Палитра */
+        .palette {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .color-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Форма RSVP */
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--dior-rose);
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            background: #fafafa;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--dior-gold);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
             font-size: 12px;
             letter-spacing: 2px;
             text-transform: uppercase;
-            border-radius: 30px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
         }
 
-        .button-rsvp:hover {
-            background-color: #b38e49;
-            transform: translateY(-2px);
+        .btn-submit:hover {
+            background: #b38e49;
         }
 
-        /* Responsive adjustment */
-        @media (max-width: 480px) {
-            .card {
-                padding: 40px 20px;
-            }
+        .btn-map {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            border: 1px solid var(--dior-gold);
+            color: var(--dior-gold);
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
 
-            .main-heading {
-                font-size: 46px;
-            }
-
-            .parents-text {
-                font-size: 18px;
-            }
+        .btn-map:hover {
+            background: var(--dior-gold);
+            color: #fff;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="bg-overlay"></div>
-
-    <!-- Animated Floating Elements -->
+    <div class="bg-pattern"></div>
     <div class="butterfly b1">🦋</div>
     <div class="butterfly b2">🌸</div>
     <div class="butterfly b3">🦋</div>
 
-    <div class="main-wrapper">
-        <div class="card">
+    <div class="container">
 
-            <div class="floral-header">❀ 🌸 ❀</div>
-
-            <div class="sub-title">Кыз Узатууга Чакыруу</div>
-
-            <h1 class="main-heading">Алия</h1>
-
-            <p class="parents-text">
-                Урматуу кадырлуу коноктор!<br>
-                Биздин кызыбыз <strong>Алиянын</strong> бой жетип, жаңы турмуш жолуна кадам таштап жаткан бактылуу көз
-                ирмемдерине күбө болуп, апапак ак батаңызды берип кетүүгө чакырабыз.
+        <!-- HERO SECTION -->
+        <section class="section-card" data-aos="fade-up">
+            <div class="ornament">❀ 🌸 ❀</div>
+            <div class="subtitle">Кыз Узатууга Чакыруу</div>
+            <h1 class="main-title">Алия</h1>
+            <div class="divider"></div>
+            <p class="text">
+                Урматуу кадырлуу конокторубуз!<br><br>
+                Сиздерди кызыбыз <strong>Алиянын</strong> Кыз Узатуу тоюна арналган салтанаттуу кечебизге чакырабыз!
             </p>
+        </section>
+
+        <!-- ПРИГЛАШЕНИЕ ОТ РОДИТЕЛЕЙ -->
+        <section class="section-card" data-aos="fade-up">
+            <div class="subtitle">Ата-энеден ак бата</div>
+            <p class="text">
+                «Кыз — конок» дейт элибизде... Ак босогодон узатып, жаңы турмушка кадам таштап жаткан кызыбызга ак
+                батаңызды берип, кубанычыбызды тең бөлүшүп кетиңиздер!
+            </p>
+            <div class="divider"></div>
+            <div class="subtitle" style="margin-top: 15px;">Терең урматоо менен:</div>
+            <p class="text" style="font-weight: 600;">Ата-энеси</p>
+        </section>
+
+        <!-- ДАТА И ТАЙМЕР -->
+        <section class="section-card" data-aos="fade-up">
+            <div class="section-heading">Той күнү</div>
+            <p class="text" style="font-size: 24px; font-weight: 600;">20-Сентябрь, 2026</p>
+            <p class="subtitle" style="margin-top: 5px;">Башталышы: Саат 17:00</p>
 
             <div class="divider"></div>
 
-            <div class="event-details">
-                <div class="date-time">20-Сентябрь | Саат 17:00</div>
-                <div class="location">
-                    Той өтө турган дарек:
-                    <span>"Арна Гранд" рестораны</span>
+            <div class="subtitle">Тойго чейин калды:</div>
+            <div class="timer-grid" id="timer">
+                <div class="timer-item">
+                    <div class="timer-num" id="days">00</div>
+                    <div class="timer-label">күн</div>
+                </div>
+                <div class="timer-item">
+                    <div class="timer-num" id="hours">00</div>
+                    <div class="timer-label">саат</div>
+                </div>
+                <div class="timer-item">
+                    <div class="timer-num" id="minutes">00</div>
+                    <div class="timer-label">мүнөт</div>
+                </div>
+                <div class="timer-item">
+                    <div class="timer-num" id="seconds">00</div>
+                    <div class="timer-label">секунд</div>
                 </div>
             </div>
+        </section>
 
-            <p class="wishes-text">
-                Сиздердин катышууңуздар биздин тоюбуздун кадырын көтөрүп, кубанычыбызга кубаныч кошот.
+        <!-- ПРОГРАММА МЕРОПРИЯТИЯ -->
+        <section class="section-card" data-aos="fade-up">
+            <div class="section-heading">Тойдун программасы</div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-time">17:00</div>
+                    <div class="timeline-desc">Коноктордун чогулуусу & Регистрация</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">17:30</div>
+                    <div class="timeline-desc">Кыздын салтанаттуу кирип келиши</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">18:00</div>
+                    <div class="timeline-desc">Куттуктоолор & Шоу программа</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">21:00</div>
+                    <div class="timeline-desc">Кыз узатуу үрп-адаты</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ДРЕСС-КОД -->
+        <section class="section-card" data-aos="fade-up">
+            <div class="section-heading">Dress Code</div>
+            <p class="text" style="font-size: 16px;">
+                Биздин тоюбуздун пастелдик эстетикасын колдоп, ушул түстөрдөгү кийимдерди тандооңузду суранабыз:
+            </p>
+            <div class="palette">
+                <div class="color-circle" style="background: #faf6f0;"></div>
+                <div class="color-circle" style="background: #f4e8e1;"></div>
+                <div class="color-circle" style="background: #e8d3cf;"></div>
+                <div class="color-circle" style="background: #d5c5c0;"></div>
+                <div class="color-circle" style="background: #c5a059;"></div>
+            </div>
+        </section>
+
+        <!-- МЕСТО ПРОВЕДЕНИЯ -->
+        <section class="section-card" data-aos="fade-up">
+            <div class="section-heading">Дарегибиз</div>
+            <p class="text" style="font-weight: 600;">"Арна Гранд" рестораны</p>
+            <p class="subtitle" style="margin-top: 5px;">Бишкек ш.</p>
+            <a href="https://2gis.kg" target="_blank" class="btn-map">2GIS / Картадан ачуу</a>
+        </section>
+
+        <!-- АНКЕТА / RSVP -->
+        <section class="section-card" data-aos="fade-up">
+            <div class="section-heading">RSVP / Катышууну ырастоо</div>
+            <p class="text" style="font-size: 16px; margin-bottom: 20px;">
+                Сураныч, 10-сентябрга чейин тоюбузга келе аларыңызды билдирип коюңуз:
             </p>
 
-            <a href="https://maps.google.com" target="_blank" class="button-rsvp">Картадан көрүү</a>
+            <form id="rsvpForm">
+                <div class="form-group">
+                    <label>Аты-жөнүңүз:</label>
+                    <input type="text" class="form-input" placeholder="Мис: Асан ага" required>
+                </div>
+                <div class="form-group">
+                    <label>Келе аласызбы?</label>
+                    <select class="form-select">
+                        <option>Ооба, кубаныч менен барам</option>
+                        <option>Келе албайм, тилекке каршы</option>
+                        <option>Жубайым/жолдошум менен барам</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Жөнөтүү</button>
+            </form>
+        </section>
 
-            <div class="divider"></div>
-
-            <div class="sub-title" style="margin-bottom:0;">Ата-энесинин чакыруусу менен</div>
-            <div class="floral-footer" style="margin-top:10px;">🌸</div>
-
+        <div style="text-align: center; padding: 20px 0; font-size: 12px; color: var(--text-muted);">
+            ❀ Алия — Кыз Узатуу 2026 ❀
         </div>
+
     </div>
 
+    <!-- AOS JS для плавной анимации прокрутки -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Таймер обратного отсчета
+        const eventDate = new Date('September 20, 2026 17:00:00').getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const diff = eventDate - now;
+
+            if (diff > 0) {
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 *
+                    60));
+                document.getElementById('minutes').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('seconds').innerText = Math.floor((diff % (1000 * 60)) / 1000);
+            }
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // RSVP Form handler
+        document.getElementById('rsvpForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Рахмат! Сиздин жообуңуз кабыл алынды.');
+        });
+    </script>
 </body>
 
 </html>
