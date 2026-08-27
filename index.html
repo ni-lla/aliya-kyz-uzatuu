@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ky">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Алия — Кыз Узатуу</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --dior-cream: #faf7f2;
+            --dior-blush: #f4e8e1;
+            --dior-rose: #e8d3cf;
+            --dior-gold: #c5a059;
+            --text-main: #4a4441;
+            --text-muted: #7a736e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--dior-cream);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Dior-style background patterns & floating elements */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(232, 211, 207, 0.25) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(244, 232, 225, 0.4) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Floating butterflies animation */
+        .butterfly {
+            position: fixed;
+            font-size: 24px;
+            opacity: 0.6;
+            animation: floatButterfly 12s infinite ease-in-out;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .b1 {
+            top: 15%;
+            left: 8%;
+            animation-delay: 0s;
+        }
+
+        .b2 {
+            top: 65%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        .b3 {
+            top: 40%;
+            left: 85%;
+            animation-delay: 6s;
+        }
+
+        @keyframes floatButterfly {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+
+            50% {
+                transform: translateY(-30px) rotate(15deg) scale(1.1);
+            }
+        }
+
+        /* Container setup */
+        .main-wrapper {
+            position: relative;
+            z-index: 5;
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 16px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(74, 68, 65, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Dior Toile de Jouy border decoration simulation */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            border: 1px solid var(--dior-gold);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .floral-header,
+        .floral-footer {
+            font-size: 32px;
+            color: var(--dior-gold);
+            margin-bottom: 10px;
+            animation: pulseFlower 4s ease-in-out infinite;
+        }
+
+        @keyframes pulseFlower {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            50% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
+        }
+
+        .sub-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .main-heading {
+            font-family: 'Great Vibes', cursive;
+            font-size: 56px;
+            color: var(--dior-gold);
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .parents-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            line-height: 1.6;
+            color: var(--text-main);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--dior-gold);
+            margin: 25px auto;
+            opacity: 0.6;
+        }
+
+        .event-details {
+            margin: 35px 0;
+            background: var(--dior-blush);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(232, 211, 207, 0.5);
+        }
+
+        .date-time {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .location {
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .location span {
+            display: block;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-top: 5px;
+            font-size: 16px;
+        }
+
+        .wishes-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--text-main);
+            margin-top: 30px;
+        }
+
+        .button-rsvp {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 14px 36px;
+            background-color: var(--dior-gold);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+        }
+
+        .button-rsvp:hover {
+            background-color: #b38e49;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive adjustment */
+        @media (max-width: 480px) {
+            .card {
+                padding: 40px 20px;
+            }
+
+            .main-heading {
+                font-size: 46px;
+            }
+
+            .parents-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <!-- Animated Floating Elements -->
+    <div class="butterfly b1">🦋</div>
+    <div class="butterfly b2">🌸</div>
+    <div class="butterfly b3">🦋</div>
+
+    <div class="main-wrapper">
+        <div class="card">
+
+            <div class="floral-header">❀ 🌸 ❀</div>
+
+            <div class="sub-title">Кыз Узатууга Чакыруу</div>
+
+            <h1 class="main-heading">Алия</h1>
+
+            <p class="parents-text">
+                Урматуу кадырлуу коноктор!<br>
+                Биздин кызыбыз <strong>Алиянын</strong> бой жетип, жаңы турмуш жолуна кадам таштап жаткан бактылуу көз
+                ирмемдерине күбө болуп, апапак ак батаңызды берип кетүүгө чакырабыз.
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="event-details">
+                <div class="date-time">20-Сентябрь | Саат 17:00</div>
+                <div class="location">
+                    Той өтө турган дарек:
+                    <span>"Арна Гранд" рестораны</span>
+                </div>
+            </div>
+
+            <p class="wishes-text">
+                Сиздердин катышууңуздар биздин тоюбуздун кадырын көтөрүп, кубанычыбызга кубаныч кошот.
+            </p>
+
+            <a href="https://maps.google.com" target="_blank" class="button-rsvp">Картадан көрүү</a>
+
+            <div class="divider"></div>
+
+            <div class="sub-title" style="margin-bottom:0;">Ата-энесинин чакыруусу менен</div>
+            <div class="floral-footer" style="margin-top:10px;">🌸</div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
